@@ -1,0 +1,9 @@
+{
+  "name": "dst-trade-lab",
+  "description": "DST Agent's trade lab: simulate a trade over 10,000 possible futures before risking money, backtest the agent's trend signal with costs, and run a full pre-trade check. Research only: it never places orders.",
+  "version": "0.1.0",
+  "author": { "name": "Petra" },
+  "repository": "https://github.com/petra66orii/dst-agent",
+  "license": "MIT",
+  "keywords": ["trading", "monte-carlo", "backtest", "risk", "dst-agent"]
+}

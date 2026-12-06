@@ -26,3 +26,5 @@ __pycache__/
 # OS / Editor
 .DS_Store
 .vscode/
+# trader-skill runtime state (orders log, risk checks, configs)
+trader/

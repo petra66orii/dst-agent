@@ -1,0 +1,11 @@
+{
+  "extraKnownMarketplaces": {
+    "dst-agent": {
+      "source": { "source": "github", "repo": "petra66orii/dst-agent" }
+    }
+  },
+  "enabledPlugins": {
+    "dst-trade-lab@dst-agent": true,
+    "trader-skill@dst-agent": true
+  }
+}

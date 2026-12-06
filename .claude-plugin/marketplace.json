@@ -1,0 +1,20 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "dst-agent",
+  "description": "Plugins for the DST Trading Agent",
+  "owner": { "name": "Petra", "url": "https://github.com/petra66orii" },
+  "plugins": [
+    {
+      "name": "dst-trade-lab",
+      "description": "Trade simulator, signal backtest and pre-trade check for DST Agent.",
+      "source": "./plugins/dst-trade-lab",
+      "category": "productivity"
+    },
+    {
+      "name": "trader-skill",
+      "description": "Vendored, reviewed copy of Jakeschincariol/trader-skill (commit 5189e79): 13F copycat, news, budget, Congress trades, analyst, screener, risk, broker, tax, alerts, rebalance.",
+      "source": "./plugins/trader-skill",
+      "category": "productivity"
+    }
+  ]
+}
