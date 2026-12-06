@@ -53,6 +53,30 @@ python -m pytest -q      # offline tests
 
 Watchlist: `data/stocks.json`. Benchmark and radar thresholds: see `.env.example`.
 
+## Claude Code plugins (trade lab)
+
+Open this repo in Claude Code and accept the prompt to install the `dst-agent` marketplace, or run:
+
+```bash
+/plugin marketplace add petra66orii/dst-agent
+/plugin install dst-trade-lab@dst-agent
+/plugin install trader-skill@dst-agent
+```
+
+| Plugin | What it adds |
+|---|---|
+| `dst-trade-lab` (ours) | `trade-sim`: replays a trade over 10,000 futures resampled from the stock's own history (win chance, stop/target odds, bad case, vs QQQ, position size). `backtest`: the trend signal on real history with costs, vs buy-and-hold. `pre-trade-check`: signal + backtest + simulation + news, ending in SKIP / WATCH / PAPER-TRADE |
+| `trader-skill` (vendored) | Reviewed copy of [Jakeschincariol/trader-skill](https://github.com/Jakeschincariol/trader-skill) @ `5189e79`: 13F copycat, news, budget, Congress trades, analyst, screener, risk, broker (paper by default), tax, alerts, rebalance. See `plugins/trader-skill/VENDORED.md` |
+
+The tools also run without Claude:
+
+```bash
+python -m src.trade_sim NVDA --stop 8 --target 15 --days 20 --capital 500
+python -m src.backtest NVDA AMD --years 5
+```
+
+Nothing here places orders. `trader-broker` needs your explicit yes and Claude's Allow prompt for every order, and its runtime state (`trader/`) is git-ignored.
+
 ## Files
 
 ```
